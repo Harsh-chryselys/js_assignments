@@ -22,7 +22,7 @@ export const els = {
   // Render the entire list
   export const renderList = (todos) => {
     // Safe access via optional chaining for robustness
-    const items = Array.isArray(todos?.map) ? todos : [];
+    const items = Array.isArray(todos) ? todos : [];
     els.list.innerHTML = items.map(t => todoItemHTML(t)).join('');
   };
   
