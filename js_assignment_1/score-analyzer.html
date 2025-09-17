@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Score analyzer app</title>
+</head>
+<body>
+    <h1>Score analyzer app</h1>
+    <p>Open the browser console to see detailed output</p>
+    <script>
+        const studentName = "Aisha";
+        const studentAge = 18;
+        const marks = [90, 80, 70, 60, 50];
+        const isEnrolled = true;
+
+        console.log("studentName", studentName, "typeof:", typeof studentName); //string
+        console.log("studentAge", studentAge, "typeof:", typeof studentAge); //number
+        console.log("marks", marks, "typeof:", typeof marks, "isArray:", Array.isArray(marks)); //arrays are object
+        console.log("isEnrolled", isEnrolled, "typeof:", typeof isEnrolled); //boolean
+
+        let total = 0; //arithmetic with +
+        for(let i = 0; i < marks.length; i++) total += marks[i]; //sum
+        const average = total / marks.length; //division
+        const passStatus = average > 50 ? "Pass" : "Fail"; //ternary operator
+
+        function calculateGrade(average){
+            if (average >= 90) return "A";
+            else if (average >= 80) return "B";
+            else if (average >= 70) return "C";
+            else if (average >= 60) return "D";
+            else if (average >= 50) return "E";
+            else return "F";
+        }
+        const grade = calculateGrade(average);
+
+        //print marks
+        console.log("all subject marks via for loop:");
+        for(let i = 0; i < marks.length; i++){
+            console.log(`subject ${i+1}: ${marks[i]}`);
+        } 
+        console.log("marks > 70 via for...of:")
+        for(const m of marks){
+            if(m > 70) console.log(m);
+        }
+
+        //functions: arrow fr pass/fail
+        const isPassed = (average) => average > 50;
+        const didPass = isPassed(average);
+
+        //scope & hoisting demonstartion
+        function scopeDemo(){
+            let inside = "blocked scope (let) inside scopeDemo";
+            console.log(inside);
+        }
+        scopeDemo(); //work here
+
+        try{
+            //this will throw error becuase 'inside' is block/function scoped
+            console.log(inside);
+        } catch (e) {
+            console.log("accesing 'inside' outside scopeDemo is not allowed:", e.message);
+        }
+
+        //Hoisting eg
+        //var is hoisted (declaration)
+        console.log("var x before declaration:", x); //undefined
+        var x = 10;
+        console.log("var x after declaration:", x); //10
+
+        try{
+            console.log("let y before declaration:", y); //error
+        } catch (e) {
+            console.log("accesing 'y' before declaration is not allowed:", e.message);
+        }
+        let y = 20;
+        console.log("let y after declaration:", y); //20
+
+        //browser APIs: console + alert + change background
+        console.log("Student:", studentName, "| Age:", studentAge, "| Enrolled:", isEnrolled); // [13]
+        console.log("Marks:", marks.join(", "), "| Total:", total, "| Average:", average.toFixed(2)); // [13]
+        console.log("Grade:", grade, "| Pass/Fail:", passStatus); // [13]
+
+        if (didPass) {
+            alert("Student Passed!"); // [13]
+            document.body.style.background = "green"; // [13]
+        } else {
+            alert("Student Failed!"); // [13]
+            document.body.style.background = "red"; // [13]
+        }
+    </script>
+</html>

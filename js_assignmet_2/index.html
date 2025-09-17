@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Mini To-Do</h1>
+
+        <form id="todoForm" autocomplete="on">
+            <input id="todoInput" type="text" placeholder="Add a new task..." />
+            <button id="addbt" type="submit">Add Task</button>
+        </form>
+
+        <div class="filters">
+           <button data-filter="all" class="filter-btn is-active">All</button>
+           <button data-filter="active" class="filter-btn">Pending</button>
+           <button data-filter="completed" class="filter-btn">Completed</button>
+        </div>
+
+        <ul id="todo-list" class="todoList"></ul>
+    </main>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
